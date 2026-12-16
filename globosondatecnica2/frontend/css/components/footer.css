@@ -116,3 +116,75 @@
         gap: 28px;
     }
 }
+
+/* Botones flotantes de Twitch y YouTube (siempre visibles) */
+.enlaces-flotantes {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.enlace-flotante {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px 10px 12px;
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enlace-flotante svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.flotante-twitch { background: #9146ff; }
+.flotante-youtube { background: #e62117; }
+
+.enlace-flotante:hover,
+.enlace-flotante:focus-visible {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 20px rgba(79, 195, 247, 0.45);
+}
+
+.enlace-flotante:focus-visible {
+    outline: 2px solid #4fc3f7;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .enlaces-flotantes {
+        right: 12px;
+        bottom: 12px;
+        gap: 8px;
+    }
+    .enlace-flotante {
+        padding: 10px;
+    }
+    .enlace-flotante span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enlace-flotante { transition: none; }
+}

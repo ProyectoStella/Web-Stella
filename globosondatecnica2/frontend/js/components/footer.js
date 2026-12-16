@@ -1,4 +1,43 @@
 (function() {
+    // Botones flotantes de Twitch y YouTube: visibles en todo momento, en todas las páginas.
+    if (document.querySelector('.enlaces-flotantes') || document.body.hasAttribute('data-sin-enlaces-flotantes')) return;
+    var enlaces = [
+        {
+            nombre: 'Twitch',
+            texto: 'Ver en Twitch',
+            url: 'https://www.twitch.tv/stellast2026',
+            clase: 'flotante-twitch',
+            svg: '<path d="M4.5 3h16v11l-4.5 4.5h-4L9 21.5V18.5H4.5z"/><path d="M11 7.5v4.5M15.5 7.5v4.5"/>'
+        },
+        {
+            nombre: 'YouTube',
+            texto: 'Ver en YouTube',
+            url: 'https://youtube.com/@juuusty',
+            clase: 'flotante-youtube',
+            svg: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>'
+        }
+    ];
+    var nav = document.createElement('nav');
+    nav.className = 'enlaces-flotantes';
+    nav.setAttribute('aria-label', 'Transmisiones en vivo');
+    enlaces.forEach(function(e) {
+        var a = document.createElement('a');
+        a.className = 'enlace-flotante ' + e.clase;
+        a.href = e.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.title = e.texto;
+        a.setAttribute('aria-label', e.texto + ' (se abre en una pestaña nueva)');
+        a.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + e.svg + '</svg>';
+        var span = document.createElement('span');
+        span.textContent = e.nombre;
+        a.appendChild(span);
+        nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
+})();
+
+(function() {
     var container = document.getElementById('footer');
     if (!container) return;
 

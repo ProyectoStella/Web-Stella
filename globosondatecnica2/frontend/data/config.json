@@ -32,8 +32,12 @@
             "icono": "assets/icons/tiktok.svg"
         },
         "youtube": {
-            "url": "",
-            "icono": ""
+            "url": "https://youtube.com/@juuusty",
+            "icono": "assets/icons/youtube.svg"
+        },
+        "twitch": {
+            "url": "https://www.twitch.tv/stellast2026",
+            "icono": "assets/icons/twitch.svg"
         },
         "facebook": {
             "url": "",
